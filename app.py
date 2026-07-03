@@ -17,38 +17,44 @@ events = [
     Event(2, "Python Workshop")
 ]
 
-# TODO: Task 1 - Define the Problem
-# Create a new event from JSON input
+def find_event(event_id):
+    return next((e for e in events if e.id == event_id), None)
+
+@app.route("/")
+def index():
+    return jsonify({"message": "Welcome to the Events API"})
+
+@app.route("/events", methods=["GET"])
+def get_events():
+    return jsonify([e.to_dict() for e in events])
+
 @app.route("/events", methods=["POST"])
 def create_event():
-    # TODO: Task 2 - Design and Develop the Code
+    data = request.get_json()
+    if not data or "title" not in data:
+        return jsonify({"error": "title is required"}), 400
+    new_event = Event(len(events) + 1, data["title"])
+    events.append(new_event)
+    return jsonify(new_event.to_dict()), 201
 
-    # TODO: Task 3 - Implement the Loop and Process Each Element
-
-    # TODO: Task 4 - Return and Handle Results
-    pass
-
-# TODO: Task 1 - Define the Problem
-# Update the title of an existing event
 @app.route("/events/<int:event_id>", methods=["PATCH"])
 def update_event(event_id):
-    # TODO: Task 2 - Design and Develop the Code
+    event = find_event(event_id)
+    if not event:
+        return jsonify({"error": "Event not found"}), 404
+    data = request.get_json()
+    if not data or "title" not in data:
+        return jsonify({"error": "title is required"}), 400
+    event.title = data["title"]
+    return jsonify(event.to_dict())
 
-    # TODO: Task 3 - Implement the Loop and Process Each Element
-
-    # TODO: Task 4 - Return and Handle Results
-    pass
-
-# TODO: Task 1 - Define the Problem
-# Remove an event from the list
 @app.route("/events/<int:event_id>", methods=["DELETE"])
 def delete_event(event_id):
-    # TODO: Task 2 - Design and Develop the Code
-
-    # TODO: Task 3 - Implement the Loop and Process Each Element
-
-    # TODO: Task 4 - Return and Handle Results
-    pass
+    event = find_event(event_id)
+    if not event:
+        return jsonify({"error": "Event not found"}), 404
+    events.remove(event)
+    return "", 204
 
 if __name__ == "__main__":
     app.run(debug=True)

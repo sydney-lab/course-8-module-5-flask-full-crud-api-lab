@@ -171,3 +171,80 @@ After completing this lab, you will:
 ✅ Return proper HTTP status codes and structured responses  
 
 This is a critical step in your backend developer journey. Next up: persistent databases!
+
+---
+
+## API Reference
+
+### `GET /`
+Returns a welcome message.
+
+**Response `200`:**
+```json
+{ "message": "Welcome to the Events API" }
+```
+
+---
+
+### `GET /events`
+Returns all events.
+
+**Response `200`:**
+```json
+[
+  { "id": 1, "title": "Tech Meetup" },
+  { "id": 2, "title": "Python Workshop" }
+]
+```
+
+---
+
+### `POST /events`
+Creates a new event.
+
+**Request body:**
+```json
+{ "title": "Hackathon" }
+```
+
+**Response `201`:**
+```json
+{ "id": 3, "title": "Hackathon" }
+```
+
+**Response `400`** (missing title):
+```json
+{ "error": "title is required" }
+```
+
+---
+
+### `PATCH /events/<id>`
+Updates the title of an existing event.
+
+**Request body:**
+```json
+{ "title": "Hackathon 2025" }
+```
+
+**Response `200`:**
+```json
+{ "id": 1, "title": "Hackathon 2025" }
+```
+
+**Response `404`** (event not found):
+```json
+{ "error": "Event not found" }
+```
+
+---
+
+### `DELETE /events/<id>`
+Removes an event by ID.
+
+**Response:** `204 No Content`
+
+**Response `404`** (event not found):
+```json
+{ "error": "Event not found" }
+```
